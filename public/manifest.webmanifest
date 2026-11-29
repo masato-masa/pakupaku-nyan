@@ -1,0 +1,45 @@
+{
+  "name": "ぱくぱくにゃん",
+  "short_name": "ぱくぱくにゃん",
+  "start_url": "/pakupaku-nyan/",
+  "scope": "/pakupaku-nyan/",
+  "display": "standalone",
+  "background_color": "#f6f5ef",
+  "theme_color": "#f6f5ef",
+  "orientation": "portrait",
+  "icons": [
+    {
+      "src": "/pakupaku-nyan/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/pakupaku-nyan/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pakupaku-nyan/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pakupaku-nyan/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    },
+    {
+      "src": "/pakupaku-nyan/icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "id": "/pakupaku-nyan/",
+  "description": "どうぶつの駒を、チェスと同じ動きで 1 匹ずつ ぱくぱく取って 最後の 1 匹にする、全 40 面のソリティアチェス。",
+  "lang": "ja",
+  "categories": [
+    "games",
+    "puzzle"
+  ]
+}
