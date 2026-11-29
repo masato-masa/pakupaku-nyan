@@ -373,7 +373,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
   const tapCell = (cell: number): void => {
     if (cleared) return;
     // 取った直後の 同じ マスへの 連打（ダブルタップ）は 無視する。取った駒を そのまま 選び直してしまうのを 防ぐ
-    if (cell === lastCapture.cell && performance.now() - lastCapture.at < 260) return;
+    if (cell === lastCapture.cell && performance.now() - lastCapture.at < 160) return;
     if (curHint) clearHint();
     const idx = ps.findIndex((p) => p.pos === cell);
     const sel = ps.findIndex((p) => p.id === selected);
