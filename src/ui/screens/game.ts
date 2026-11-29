@@ -352,21 +352,33 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     refresh();
   };
 
+  /** 取れない駒を タップしたときの 合図。小さく 揺れる + 「×」の 印（動きを 切っていても・色が 見えなくても 分かる） */
   const flash = (id: number): void => {
     const el = els.get(id);
-    if (!el || noMotion) return;
-    el.classList.remove('shake');
-    void el.getBoundingClientRect();
-    el.classList.add('shake');
-    later(() => el.classList.remove('shake'), 400);
+    const p = ps.find((q) => q.id === id);
+    if (!el || !p) return;
+    if (!noMotion) {
+      el.classList.remove('shake');
+      void el.getBoundingClientRect();
+      el.classList.add('shake');
+      later(() => el.classList.remove('shake'), 400);
+    }
+    const fs = Math.max(14, t * 0.34);
+    const x = mk('text', { x: px(p.pos) + t - fs * 0.45, y: py(p.pos) + fs * 0.95, 'text-anchor': 'middle', 'font-size': fs, 'font-weight': 800, fill: '#7a6a62', stroke: '#fff', 'stroke-width': 4, 'paint-order': 'stroke', 'font-family': 'system-ui,sans-serif', class: 'miss-fx' }, gFx);
+    x.textContent = '×';
+    later(() => x.remove(), 700);
   };
 
+  let lastCapture = { cell: -1, at: 0 };
   const tapCell = (cell: number): void => {
     if (cleared) return;
+    // 取った直後の 同じ マスへの 連打（ダブルタップ）は 無視する。取った駒を そのまま 選び直してしまうのを 防ぐ
+    if (cell === lastCapture.cell && performance.now() - lastCapture.at < 260) return;
     if (curHint) clearHint();
     const idx = ps.findIndex((p) => p.pos === cell);
     const sel = ps.findIndex((p) => p.id === selected);
     if (idx >= 0 && sel >= 0 && idx !== sel && targetsOf(ps[sel]!).includes(cell)) {
+      lastCapture = { cell, at: performance.now() };
       capture([sel, idx]);
       return;
     }
@@ -384,7 +396,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
       return;
     }
     if (targetsOf(p).length === 0) {
-      select(-1);
+      // 選んでいる駒が あるなら 選びなおしは しない（となりの 駒の 誤タップで 選択が 消えない）
       sfx.miss();
       flash(p.id);
       if (!stuckNow) setMsg(`この ${PNAME[p.t]}は いま 取れる 相手が いないよ`, true, 2200);

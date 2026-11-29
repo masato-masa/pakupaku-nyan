@@ -147,6 +147,23 @@
     opacity: 0;
   }
 }
+.miss-fx {
+  animation: miss-fade 0.7s ease-out both;
+}
+@keyframes miss-fade {
+  from {
+    opacity: 0;
+  }
+  15% {
+    opacity: 1;
+  }
+  70% {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
 .hint-ring {
   animation: ring 1s ease-in-out infinite;
 }
@@ -305,6 +322,7 @@
   .sel-ring,
   .tgt-ring,
   .chomp-fx,
+  .miss-fx,
   .hint-ring,
   .hint-arrow,
   .tool.need,

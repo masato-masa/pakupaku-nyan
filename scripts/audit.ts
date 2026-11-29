@@ -11,6 +11,7 @@
 //  H でたらめ  でたらめに 取った人の 成功率（厳密）が モンテカルロと 合う。2〜5 面目の 算術・幾何平均が ワールド順に 下がる
 //  I 手筋      2〜5 面目は 最初の手に「先に取ると 詰む」手が ある
 //  J 再現      面の seed から 同じ盤・同じ測定値が 作り直せる
+//  L 道の細さ  b = 解の本数^(1/par)（1 手あたりの 正解の手の数）。2〜5 面目の 幾何平均が W1 は ゆるく、W2 以降は 2.1 以下、W5〜W7 は 1.9 以下、W8 は 2.4 以下
 //  K 規模      たどる 盤の数と 時間（遊んでいる間に 止まらない）
 import { readFileSync } from 'node:fs';
 import {
@@ -333,11 +334,28 @@ for (const l of levels) {
 }
 console.log(`  たどる 盤の数 最大 ${maxStates}・全探索 最大 ${maxMs}ms`);
 
+// ---------------------------------------------------------------- L 道の細さ
+section('L 道の細さ（b = 解の本数^(1/par)）');
+const bOf = (l: LevelDef): number => Math.pow(l.sols, 1 / l.par);
+const gb: number[] = [];
+data.forEach((w, wi) => {
+  const bs = w.levels.slice(1).map(bOf);
+  const g = Math.exp(bs.reduce((a, b) => a + Math.log(b), 0) / bs.length);
+  gb.push(g);
+  check(bs.every((b) => b <= (wi === 0 ? 3.6 : 3)), `W${wi + 1}: どの面も b ≤ ${wi === 0 ? 3.6 : 3}`);
+  if (wi >= 1 && wi < 7) check(g <= 2.1, `W${wi + 1} の b 幾何平均 ${g.toFixed(2)} ≤ 2.1`);
+  if (wi >= 4) check(g <= (wi === 7 ? 2.4 : 1.9), `W${wi + 1} の b 幾何平均 ${g.toFixed(2)} ≤ ${wi === 7 ? 2.4 : 1.9}（W8 は 10 匹の 6×6 で 下限が 高い）`);
+});
+check(gb[0]! > Math.max(...gb.slice(4)), 'W1 は W5〜W8 より 道が 太い');
+console.log('  ワールド     ' + data.map((_, i) => `W${i + 1}`.padStart(6)).join(''));
+console.log('  b 幾何平均   ' + gb.map((x) => x.toFixed(2).padStart(6)).join(''));
+console.log(`  解の本数 最大 ${Math.max(...levels.map((l) => l.sols))}（以前は 69491）・W5〜W8 の 2〜5 面目 最大 ${Math.max(...data.slice(4).flatMap((w) => w.levels.slice(1).map((l) => l.sols)))}`);
+
 // ---------------------------------------------------------------- 一覧
 section('一覧');
-console.log('  面   盤   駒  解の本数  成功率  罠/手  盤の数');
+console.log('  面   盤   駒  解の本数    b   成功率  罠/手  盤の数');
 for (const l of levels) {
-  console.log(`  ${l.id}  ${l.rows}x${l.cols}  ${String(l.n).padStart(2)}  ${String(l.sols).padStart(7)}  ${l.p.toFixed(3)}  ${l.trap}/${measured.get(l.id)!.st.first}  ${l.states}`);
+  console.log(`  ${l.id}  ${l.rows}x${l.cols}  ${String(l.n).padStart(2)}  ${String(l.sols).padStart(7)} ${bOf(l).toFixed(2)}  ${l.p.toFixed(3)}  ${l.trap}/${measured.get(l.id)!.st.first}  ${l.states}`);
 }
 void keyOf;
 

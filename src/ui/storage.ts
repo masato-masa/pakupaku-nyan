@@ -2,9 +2,9 @@ import { ALL_LEVELS } from '../levels.ts';
 import { starsOf } from '../logic.ts';
 
 // 他のゲームと被らない接頭辞（pakupaku:）。クリア・★は面の番号（1-1〜8-5）に付く。
-// 途中のようす（KEY_SAVE）は「ここまでの手（マスの番号 から → へ）」と 使ったヒントの数。面を作り直したら v を上げて捨てる。
+// 途中のようす（KEY_SAVE）は「ここまでの手（マスの番号 から → へ）」と 使ったヒントの数。面を作り直したら v を上げて捨てる（v2 = 2026-11-30 の 面の作り直し。★ の KEY は 面の番号に 付くので 引き継ぐ）。
 const KEY = 'pakupaku:v1';
-const KEY_SAVE = 'pakupaku:save:v1';
+const KEY_SAVE = 'pakupaku:save:v2';
 type Rec = { stars: 1 | 2 | 3 };
 /** 途中のようす。m = ここまでの手 [から, へ]、h = ここまでに 見たヒントの数 */
 export interface Saved {

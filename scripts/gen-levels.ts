@@ -37,6 +37,9 @@ const SHAPE: [number, number, number][][] = [
 // 目標のでたらめ成功率（1 面目は 学習用でゆるい）。2〜5 面目は ワールド順に 下がるよう置く
 const BASE = [0.2, 0.167, 0.139, 0.116, 0.097, 0.081, 0.068, 0.056];
 const FACT = [1.45, 1.15, 0.9, 0.7];
+// 目標の「正解の道の太さ」b = 解の本数^(1/par)（1 手あたりの 正解の手の数の 幾何平均）。W1 は 入れ替えがきく ゆるい面、W5〜W8 は 細い面
+export const TB = [2.3, 1.8, 1.6, 1.5, 1.35, 1.3, 1.3, 1.3];
+export const widthOf = (d: { sols: number; par: number }): number => Math.pow(d.sols, 1 / d.par);
 export const SLOTS: Slot[] = [];
 for (let w = 0; w < 8; w++) {
   for (let i = 0; i < 5; i++) {
@@ -131,7 +134,8 @@ export function build(s: Slot, attempt: number, cap = 150000): LevelDef | null {
 }
 
 const score = (s: Slot, d: LevelDef, prev: LevelDef | null): number => {
-  let sc = Math.abs(Math.log(d.p / s.tp)) + 0.12 * Math.log(d.sols);
+  // 道が太すぎる面は 重く（目標より細いのは ゆるす）。ワールドが進むほど 効かせる
+  let sc = Math.abs(Math.log(d.p / s.tp)) + (s.i === 0 ? 0.1 : 0.5 + 0.35 * s.w) * Math.max(0, Math.log(widthOf(d) / TB[s.w]!)) + 0.03 * Math.log(d.sols);
   if (s.i > 0 && d.trap < 1) sc += 3; // 2〜5 面目は 先に取ると 詰む手筋を 持たせたい（重み）
   if (prev && d.p > prev.p) sc += 3 + 4 * Math.log(d.p / prev.p); // ワールドの中では 成功率が 下がる（行き止まりが ふえる）
   return sc;
