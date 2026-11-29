@@ -346,10 +346,10 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
       later(() => fx.remove(), 700);
     }
     srEl.textContent = `${PNAME[mover.t]}が ${PNAME[prey.t]}を 取った。のこり ${ps.length} 匹`;
-    refresh();
     persist();
     if (ps.length === 1) win();
     else checkStuck(true);
+    refresh();
   };
 
   const flash = (id: number): void => {
