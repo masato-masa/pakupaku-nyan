@@ -28,14 +28,8 @@ export function openHelpSheet(): void {
   const cell = (t: PT): string =>
     `<div class="mv-cell">${moveDiagram(t)}<span class="mv-name">${PNAME[t]}</span><span class="mv-how">${PMOVE[t]}</span></div>`;
   openSheet(
-    `<h2 class="sheet-title">遊びかた</h2>
-     <ul class="help-list">
-       <li>ほかの 駒を <b>取る 動き</b>だけで ぱくぱく食べて、<b>最後の 1 匹</b>に する。毎回 かならず 取る。</li>
-       <li><b>自分の 駒を タップ</b> → 光った 相手を <b>タップ</b>で 取る。もう一度 タップで 解除。</li>
-       <li>取れなくなって 2 匹以上 のこると 行き止まり。「もどす」が 光るよ。</li>
-     </ul>
-     <div class="mv-grid">${PTYPES.map(cell).join('')}</div>
-     <p class="mv-note">● は 取れる マス。くま・うさぎ・ねこは 間に 駒が あると 通れない。ひよこは 画面の 上へだけ。</p>
+    `<h2 class="sheet-title">遊び方</h2>
+     <ul class="help-list" style="list-style:none;padding-left:0"><li>駒を取る動きだけで他の駒を食べ、最後の1匹にします。</li></ul>
      <button class="sheet-btn sheet-close" type="button">とじる</button>`,
   );
 }
