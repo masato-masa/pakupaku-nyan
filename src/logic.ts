@@ -47,19 +47,19 @@ export interface WorldConf {
   teach: string;
 }
 export const WORLD_CONF: WorldConf[] = [
-  { name: 'くま', fresh: 'R', teach: 'くまは たて・よこへ まっすぐ。ほかの 駒を ぱくっと 取って、1 匹だけ のこそう。' },
-  { name: 'うさぎ', fresh: 'B', teach: 'うさぎは ななめへ すすんで 取る。まん中に 駒が あると とおれないよ。' },
-  { name: 'うま', fresh: 'N', teach: 'うまは L 字に とびこえる。まん中の 駒は じゃまに ならない。' },
-  { name: 'ねこ', fresh: 'Q', teach: 'ねこは たて・よこ・ななめ どこへでも すすめる。つよいけど 取りすぎに ちゅうい。' },
-  { name: 'ライオン', fresh: 'K', teach: 'ライオンは となりの 1 マスだけ。じっくり 近づいて 取ろう。' },
-  { name: 'ひよこ', fresh: 'P', teach: 'ひよこは ななめ前（うえ）の 1 マスだけ 取れる。うしろへは 戻れない。' },
-  { name: 'まぜまぜ', fresh: null, teach: 'いろんな 駒が まざる。取る じゅんばんを 考えよう。' },
-  { name: 'ぱくぱく', fresh: null, teach: '大きな 盤で たくさんの 駒を ぱくぱく。さいごの 1 匹から 逆に 考えると 見えてくるよ。' },
+  { name: 'くま', fresh: 'R', teach: 'くまは縦・横へまっすぐ。他の駒をぱくっと取って、1 匹だけのこそう。' },
+  { name: 'うさぎ', fresh: 'B', teach: 'うさぎは斜めへすすんで取る。まん中に駒があるととおれないよ。' },
+  { name: 'うま', fresh: 'N', teach: 'うまは L 字にとびこえる。まん中の駒は邪魔にならない。' },
+  { name: '猫', fresh: 'Q', teach: '猫は縦・横・斜めどこへでもすすめる。つよいけど取りすぎにちゅうい。' },
+  { name: 'ライオン', fresh: 'K', teach: 'ライオンは隣の 1 マスだけ。じっくり近づいて取ろう。' },
+  { name: 'ひよこ', fresh: 'P', teach: 'ひよこは斜め前（うえ）の 1 マスだけ取れる。後ろへは戻れない。' },
+  { name: 'まぜまぜ', fresh: null, teach: 'いろんな駒が混ざる。取る順番を考えよう。' },
+  { name: 'ぱくぱく', fresh: null, teach: '大きな盤でたくさんの駒をぱくぱく。最後の 1 匹から逆に考えると見えてくるよ。' },
 ];
 
-export const PNAME: Record<PT, string> = { R: 'くま', B: 'うさぎ', N: 'うま', Q: 'ねこ', K: 'ライオン', P: 'ひよこ' };
+export const PNAME: Record<PT, string> = { R: 'くま', B: 'うさぎ', N: 'うま', Q: '猫', K: 'ライオン', P: 'ひよこ' };
 export const PMOVE: Record<PT, string> = {
-  R: 'たて・よこ', B: 'ななめ', N: 'L 字', Q: 'ぜんぶの 向き', K: 'となり 1 マス', P: 'ななめ前',
+  R: '縦・横', B: '斜め', N: 'L 字', Q: '全部の向き', K: '隣 1 マス', P: '斜め前',
 };
 
 const ORTH: [number, number][] = [[-1, 0], [1, 0], [0, -1], [0, 1]];
@@ -257,7 +257,7 @@ export type Hint =
 /** いまの盤から 次の 1 手。解けない盤なら 'stuck'（もどすを すすめる）。 */
 export function hintFor(rows: number, cols: number, ps: Pc[], ex: Explorer, sol: [number, number][]): Hint {
   if (ps.length <= 1) return { kind: 'done' };
-  if (!ex.solvable(ps)) return { kind: 'stuck', text: 'このままでは 1 匹に できないよ。「もどす」で 少し 戻ろう' };
+  if (!ex.solvable(ps)) return { kind: 'stuck', text: 'このままでは 1 匹にできないよ。「戻す」で少し戻ろう' };
   const mv = movesOf(rows, cols, ps);
   const good = mv.filter((m) => ex.solvable(applyMove(ps, m)));
   // 作った解が 今の盤でも 使えるなら それを 優先（ヒントが 毎回 ぶれない）
@@ -281,10 +281,10 @@ export function hintFor(rows: number, cols: number, ps: Pc[], ex: Explorer, sol:
   const bad = mv.length - good.length;
   const me = ps[i]!;
   if (hitters === 1 && !mv.some((m) => m[0] === j)) {
-    return { kind: 'move', mv: pick, name: 'ひとりだけ', text: `この ${PNAME[tgt.t]}を 取れるのは ${PNAME[me.t]}だけ。さきに ぱくっと` };
+    return { kind: 'move', mv: pick, name: '一人だけ', text: `この ${PNAME[tgt.t]}を取れるのは ${PNAME[me.t]}だけ。先にぱくっと` };
   }
   if (bad > 0) {
-    return { kind: 'move', mv: pick, name: 'じゅんばん', text: `${bad} つの 取り方は 行き止まりに なる。まず この ${PNAME[tgt.t]}から` };
+    return { kind: 'move', mv: pick, name: '順番', text: `${bad} つの取り方は行き止まりになる。まずこの ${PNAME[tgt.t]}から` };
   }
-  return { kind: 'move', mv: pick, name: 'つぎの 1 手', text: `${PNAME[me.t]}が ${PNAME[tgt.t]}を 取ろう` };
+  return { kind: 'move', mv: pick, name: '次の 1 手', text: `${PNAME[me.t]}が ${PNAME[tgt.t]}を取ろう` };
 }

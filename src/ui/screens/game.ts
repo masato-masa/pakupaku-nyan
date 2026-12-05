@@ -62,7 +62,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     <div class="app game-screen">
       <header class="header">
         <div class="header-row">
-          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="もどる">${iconBack()}</button></div>
+          <div class="header-left"><button class="icon-btn back-btn" type="button" aria-label="戻る">${iconBack()}</button></div>
           <h1 class="title">ステージ ${level.id}</h1>
           <div class="header-actions">
             <button class="icon-btn help-btn" type="button" aria-label="遊びかた">${iconHelp()}</button>
@@ -70,26 +70,26 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
           </div>
         </div>
         <div class="status-bar">
-          <span class="stat"><span class="stat-label">のこり</span><span class="stat-num left">0</span><span class="stat-label">匹</span></span>
+          <span class="stat"><span class="stat-label">残り</span><span class="stat-num left">0</span><span class="stat-label">匹</span></span>
           <span class="stat"><span class="stat-label">取った</span><span class="stat-num eaten-n">0</span><span class="stat-label">/ ${level.par}</span></span>
         </div>
       </header>
-      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。自分の駒を タップして、光った 相手を タップで ぱくっと 取る"></svg></div></div>
+      <div class="board-wrap"><div class="stage"><svg class="board" xmlns="${SVGNS}" role="img" aria-label="盤。自分の駒をタップして、光った相手をタップでぱくっと取る"></svg></div></div>
       <p class="msg" aria-live="polite"></p>
       <p class="sr-only" aria-live="polite"></p>
       <footer class="footer tools">
-        <button class="tool undo-btn" type="button" aria-label="ひとつもどす" disabled>${iconUndo()}</button>
-        <button class="tool retry-btn" type="button" aria-label="やりなおし">${iconReset()}</button>
+        <button class="tool undo-btn" type="button" aria-label="一つ戻す" disabled>${iconUndo()}</button>
+        <button class="tool retry-btn" type="button" aria-label="やり直し">${iconReset()}</button>
         <button class="tool hint-btn" type="button" aria-label="ヒント">${iconHint()}</button>
       </footer>
       <div class="overlay game-message" hidden>
         <div class="sheet message-card">
-          <p class="message-title">ぜんぶ ぱくぱく！</p>
+          <p class="message-title">全部ぱくぱく！</p>
           <p class="message-stars"></p>
           <p class="message-sub"></p>
           <div class="message-buttons">
-            <button class="sheet-btn next-btn" type="button">つぎへ</button>
-            <button class="sheet-btn quiet again-btn" type="button">もういちど</button>
+            <button class="sheet-btn next-btn" type="button">次へ</button>
+            <button class="sheet-btn quiet again-btn" type="button">もう一度</button>
             <button class="sheet-btn quiet select-btn" type="button">ステージへ</button>
           </div>
         </div>
@@ -274,7 +274,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
     if (stuckNow && (announce || !was)) {
       const none = movesOf(rows, cols, ps).length === 0;
       if (announce) sfx.stuck();
-      setMsg(none ? 'もう 取れる 駒が ないよ。「もどす」で もどろう' : 'このままでは 1 匹に できないよ。「もどす」で もどろう', true);
+      setMsg(none ? 'もう取れる駒がないよ。「戻す」でもどろう' : 'このままでは 1 匹にできないよ。「戻す」でもどろう', true);
     } else if (!stuckNow && was) setMsg(baseMsg());
   };
 
@@ -304,7 +304,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
         stage.appendChild(sp);
       }
     }
-    srEl.textContent = 'ぜんぶ ぱくぱく！ 最後の 1 匹に なったよ';
+    srEl.textContent = '全部ぱくぱく！最後の 1 匹になったよ';
     overlayTimer = window.setTimeout(() => {
       if (disposed) return;
       q('.message-stars').innerHTML = stars(s);
@@ -345,7 +345,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
       fx.textContent = 'ぱく！';
       later(() => fx.remove(), 700);
     }
-    srEl.textContent = `${PNAME[mover.t]}が ${PNAME[prey.t]}を 取った。のこり ${ps.length} 匹`;
+    srEl.textContent = `${PNAME[mover.t]}が ${PNAME[prey.t]}を取った。残り ${ps.length} 匹`;
     persist();
     if (ps.length === 1) win();
     else checkStuck(true);
@@ -399,7 +399,7 @@ export function renderGame(root: HTMLElement, levelId: string, deps: Deps): () =
       // 選んでいる駒が あるなら 選びなおしは しない（となりの 駒の 誤タップで 選択が 消えない）
       sfx.miss();
       flash(p.id);
-      if (!stuckNow) setMsg(`この ${PNAME[p.t]}は いま 取れる 相手が いないよ`, true, 2200);
+      if (!stuckNow) setMsg(`この ${PNAME[p.t]}はいま取れる相手がいないよ`, true, 2200);
       return;
     }
     if (!stuckNow && msgEl.classList.contains('note')) setMsg(baseMsg());

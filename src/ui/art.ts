@@ -183,7 +183,7 @@ export function heroHtml(): string {
     const mood: Mood = k === 'Q' ? 'open' : 'normal';
     pcs += `<g class="hero-pc hero-pc${i % 3}" transform="translate(${c * t} ${r * t})"><g class="hero-pc-in">${pieceInner(k, mood)}</g></g>`;
   });
-  return `<div class="hero" role="img" aria-label="どうぶつの 駒が ならぶ 盤の絵"><svg class="hero-svg" viewBox="0 0 400 300">${bg}${pcs}</svg></div>`;
+  return `<div class="hero" role="img" aria-label="動物の駒が並ぶ盤の絵"><svg class="hero-svg" viewBox="0 0 400 300">${bg}${pcs}</svg></div>`;
 }
 
 export const ALL_TYPES = PTYPES;
